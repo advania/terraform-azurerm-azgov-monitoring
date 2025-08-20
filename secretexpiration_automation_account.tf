@@ -7,7 +7,7 @@ locals {
 
 
 resource "azurerm_automation_account" "this" {
-  name                = "aa-azuremonitor"
+  name                = "aa-azgov-azuremonitor"
   location            = azurerm_resource_group.azuremonitor.location
   resource_group_name = azurerm_resource_group.azuremonitor.name
   sku_name            = "Basic"
@@ -57,3 +57,4 @@ resource "azurerm_automation_job_schedule" "daily_job" {
   runbook_name            = azurerm_automation_runbook.appreg.name
   schedule_name           = azurerm_automation_schedule.daily_schedule.name
 }
+
