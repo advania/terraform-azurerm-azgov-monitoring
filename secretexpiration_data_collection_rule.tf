@@ -1,3 +1,63 @@
+
+# Create Custom Log Analytics Table for App Credentials
+resource "azapi_resource" "app_credentials_custom_table" {
+  type      = "Microsoft.OperationalInsights/workspaces/tables@2022-10-01"
+  name      = "AppCredentials_CL"
+  parent_id = "/subscriptions/${var.subscription_id}/resourcegroups/${var.rg_name_loganalytics}/providers/microsoft.operationalinsights/workspaces/${var.loganalytics_workspace_name}"
+
+  body = {
+    properties = {
+      schema = {
+        name = "AppCredentials_CL"
+        columns = [
+          {
+            name        = "TimeGenerated"
+            type        = "datetime"
+            description = "The time at which the data was generated"
+          },
+          {
+            name        = "AppName"
+            type        = "string"
+            description = "The App registration that the credential belongs to"
+          },
+          {
+            name        = "AppLink"
+            type        = "string"
+            description = "Link to the App registration in azure portal"
+          },
+          {
+            name        = "AppId"
+            type        = "string"
+            description = "The App registrations Application Id"
+          },
+          {
+            name        = "SecretName"
+            type        = "string"
+            description = "Name of the app secret"
+          },
+          {
+            name        = "CertificateName"
+            type        = "string"
+            description = "Name of the app certificate"
+          },
+          {
+            name        = "DaysUntilExpiration"
+            type        = "int"
+            description = "Days until credential expires"
+          },
+          {
+            name        = "ExpirationDate"
+            type        = "datetime"
+            description = "Date of credential expiration"
+          }
+        ]
+      }
+    }
+  }
+}
+
+
+
 // useful info https://github.com/hashicorp/terraform-provider-azurerm/issues/21880
 resource "azurerm_monitor_data_collection_endpoint" "this" {
   name                = "dce-appcredentials"

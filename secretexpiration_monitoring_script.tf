@@ -62,63 +62,6 @@ foreach ($app in $applications) {
 }
 
 
-# Create Custom table in Log Analytics (one-time operation)
-$tableParams = @'
-{
-    "properties": {
-        "schema": {
-            "name": "AppCredentials_CL",
-            "columns": [
-                {
-                    "name": "TimeGenerated",
-                    "type": "datetime",
-                    "description": "The time at which the data was generated"
-                },
-                {
-                    "name": "AppName",
-                    "type": "string",
-                    "description": "The App registration that the credential belongs to"
-                },
-                {
-                    "name": "AppLink",
-                    "type": "string",
-                    "description": "Link to the App registration in azure portal"
-                },
-                {
-                    "name": "AppId",
-                    "type": "string",
-                    "description": "The App registrations Application Id"
-                },
-                {
-                    "name": "SecretName",
-                    "type": "string",
-                    "description": "Name of the app secret"
-                },
-                {
-                    "name": "CertificateName",
-                    "type": "string",
-                    "description": "Name of the app certificate"
-                },
-                {
-                    "name": "DaysUntilExpiration",
-                    "type": "int",
-                    "description": "Days until credential expires"
-                },
-                {
-                    "name": "ExpirationDate",
-                    "type": "datetime",
-                    "description": "Date of credential expiration"
-                }
-            ]
-        }
-    }
-}
-'@
-
-Invoke-AzRestMethod `
-  -Path "/subscriptions/$SubId/resourcegroups/$RgName/providers/microsoft.operationalinsights/workspaces/$LAWName/tables/AppCredentials_CL?api-version=2022-10-01" `
-  -Method PUT `
-  -Payload $tableParams
 
 # Send data to Log Analytics via DCR endpoint
 $body = ($logEntries | ConvertTo-Json -AsArray)
